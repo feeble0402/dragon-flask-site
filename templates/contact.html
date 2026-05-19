@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>聯絡我們</h1>
+    <p>如有商品、合作或服務相關問題，歡迎與我們聯繫。</p>
+
+    <div class="contact-box">
+        <p><strong>電話：</strong>02-1234-5678</p>
+        <p><strong>Email：</strong>service@example.com</p>
+        <p><strong>地址：</strong>台北市某某區某某路 1 號</p>
+    </div>
+
+    {% if success_message %}
+    <div class="success-message">
+        {{ success_message }}
+    </div>
+    {% endif %}
+
+    <form class="contact-form" method="POST" action="/contact">
+        <label>姓名</label>
+        <input type="text" name="name" placeholder="請輸入姓名" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="請輸入 Email" required>
+
+        <label>留言內容</label>
+        <textarea name="message" placeholder="請輸入您的問題" required></textarea>
+
+        <button type="submit">送出</button>
+    </form>
+</section>
+
+{% endblock %}

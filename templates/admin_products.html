@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>商品管理</h1>
+    <p>這裡可以新增商品，新增後會顯示在「商品介紹」頁面。</p>
+
+    {% if success_message %}
+    <div class="success-message">
+        {{ success_message }}
+</div>
+
+    {% endif %}
+    {% if error_message %}
+    <div class="error-message">
+    {{ error_message }}
+
+</div>
+{% endif %}
+<form class="contact-form" method="POST" action="/admin/products" enctype="multipart/form-data">
+    <label>商品名稱</label>
+    <input type="text" name="name" placeholder="請輸入商品名稱" required>
+
+    <label>商品說明</label>
+    <textarea name="description" placeholder="請輸入商品說明" required></textarea>
+
+    <label>商品價格</label>
+    <input type="text" name="price" placeholder="例如：NT$ 399" required>
+
+    <label>商品圖片</label>
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">新增商品</button>
+</form>
+</section>
+
+<section class="container section">
+    <h2>目前商品清單</h2>
+
+    {% if products %}
+    <table class="message-table">
+        <thead>
+<tr>
+    <th>編號</th>
+    <th>商品名稱</th>
+    <th>商品說明</th>
+    <th>價格</th>
+    <th>狀態</th>
+    <th>建立時間</th>
+    <th>操作</th>
+</tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+<tr>
+    <td>{{ product.id }}</td>
+    <td>{{ product.name }}</td>
+    <td>{{ product.description }}</td>
+    <td>{{ product.price }}</td>
+
+    <td>
+        {% if product.is_active == 1 %}
+            <span class="status-active">上架中</span>
+        {% else %}
+            <span class="status-inactive">已下架</span>
+        {% endif %}
+    </td>
+
+    <td>{{ product.created_at }}</td>
+
+    <td>
+        <a class="edit-button" href="/admin/products/edit/{{ product.id }}">編輯</a>
+
+        <form method="POST" action="/admin/products/toggle/{{ product.id }}" style="display:inline;">
+            {% if product.is_active == 1 %}
+                <button type="submit" class="offline-button">下架</button>
+            {% else %}
+                <button type="submit" class="online-button">上架</button>
+            {% endif %}
+        </form>
+
+        <form method="POST" action="/admin/products/delete/{{ product.id }}" onsubmit="return confirm('確定要刪除這個商品嗎？');" style="display:inline;">
+            <button type="submit" class="delete-button">刪除</button>
+        </form>
+    </td>
+</tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>目前尚無商品資料。</p>
+    {% endif %}
+</section>
+
+{% endblock %}

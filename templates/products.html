@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>商品介紹</h1>
+    <p>以下為目前主要商品項目，後續可以再擴充成資料庫管理。</p>
+
+    <div class="card-group">
+        {% for product in products %}
+        <div class="card">
+            {% if product.image_filename %}
+            <img class="product-image" src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <p class="price">{{ product.price }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

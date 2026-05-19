@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>後台登入</h1>
+    <p>請輸入管理員帳號與密碼。</p>
+
+    {% if error_message %}
+    <div class="error-message">
+        {{ error_message }}
+    </div>
+    {% endif %}
+
+    <form class="contact-form" method="POST" action="/admin/login">
+        <label>帳號</label>
+        <input type="text" name="username" placeholder="請輸入帳號" required>
+
+        <label>密碼</label>
+        <input type="password" name="password" placeholder="請輸入密碼" required>
+
+        <button type="submit">登入</button>
+    </form>
+</section>
+
+{% endblock %}

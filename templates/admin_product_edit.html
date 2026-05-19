@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>編輯商品</h1>
+    <p>請修改商品資料，完成後按下「儲存修改」。</p>
+
+    <form class="contact-form" method="POST" action="/admin/products/edit/{{ product.id }}" enctype="multipart/form-data">
+        <label>商品名稱</label>
+        <input type="text" name="name" value="{{ product.name }}" required>
+
+        <label>商品說明</label>
+        <textarea name="description" required>{{ product.description }}</textarea>
+
+        <label>商品價格</label>
+        <input type="text" name="price" value="{{ product.price }}" required>
+
+        {% if product.image_filename %}
+        <label>目前商品圖片</label>
+        <img class="product-image-preview" src="{{ url_for('static', filename='uploads/' ~ product.image_filename) }}" alt="{{ product.name }}">
+        {% endif %}
+
+        <label>更換商品圖片</label>
+        <input type="file" name="image" accept="image/*">
+
+        <button type="submit">儲存修改</button>
+    </form>
+
+    <p style="margin-top: 24px;">
+        <a href="/admin/products">返回商品管理</a>
+    </p>
+</section>
+
+{% endblock %}

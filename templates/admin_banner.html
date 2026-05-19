@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>首頁 Banner 管理</h1>
+    <p>請上傳首頁 Banner 圖片，建議使用橫式圖片。</p>
+
+    <p>
+        <a href="/admin">返回後台首頁</a> |
+        <a href="/admin/logout">登出後台</a>
+    </p>
+
+    {% if success_message %}
+    <div class="success-message">
+        {{ success_message }}
+    </div>
+    {% endif %}
+
+    {% if banner_image %}
+    <h2>目前 Banner 圖片</h2>
+    <img class="banner-preview" src="{{ url_for('static', filename='uploads/' ~ banner_image) }}" alt="首頁 Banner">
+    {% else %}
+    <p>目前尚未設定首頁 Banner 圖片。</p>
+    {% endif %}
+
+    <form class="contact-form" method="POST" action="/admin/banner" enctype="multipart/form-data">
+        <label>上傳 Banner 圖片</label>
+        <input type="file" name="banner_image" accept="image/*" required>
+
+        <button type="submit">更新 Banner</button>
+    </form>
+</section>
+
+{% endblock %}

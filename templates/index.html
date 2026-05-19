@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if banner_image %}
+<section class="banner banner-with-image" style="background-image: url('{{ url_for('static', filename='uploads/' ~ banner_image) }}');">
+{% else %}
+<section class="banner">
+{% endif %}
+    <div class="container banner-content">
+        <h1>歡迎來到我的公司網站</h1>
+        <p>我們提供優質商品、完整服務與專業支援。</p>
+        <a class="btn" href="/products">查看商品</a>
+    </div>
+</section>
+
+<section class="container section">
+    <h2>最新消息</h2>
+    <p>這裡可以放公司最新公告、活動資訊或商品優惠。</p>
+</section>
+
+<section class="container section card-group">
+    <div class="card">
+        <h3>品質保證</h3>
+        <p>嚴選商品，提供穩定可靠的服務品質。</p>
+    </div>
+
+    <div class="card">
+        <h3>快速服務</h3>
+        <p>協助客戶快速了解商品並完成需求確認。</p>
+    </div>
+
+    <div class="card">
+        <h3>專業支援</h3>
+        <p>提供完整的聯絡與售後支援服務。</p>
+    </div>
+</section>
+
+{% endblock %}

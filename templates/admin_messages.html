@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="container section">
+    <h1>留言管理</h1>
+    <p>以下是使用者透過「聯絡我們」送出的留言。</p>
+
+    {% if messages %}
+    <table class="message-table">
+        <thead>
+            <tr>
+                <th>編號</th>
+                <th>姓名</th>
+                <th>Email</th>
+                <th>留言內容</th>
+                <th>建立時間</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in messages %}
+            <tr>
+                <td>{{ msg.id }}</td>
+                <td>{{ msg.name }}</td>
+                <td>{{ msg.email }}</td>
+                <td>{{ msg.message }}</td>
+                <td>{{ msg.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>目前尚無留言資料。</p>
+    {% endif %}
+</section>
+
+{% endblock %}
